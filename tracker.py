@@ -2,7 +2,7 @@
 # Write your program in this file. It's the one you turn in.
 # Work in order: Level 1 first, then 2, 3, 4, 5. Run "python check.py" any time.
 #
-# My plan:
+# My plan: I will first work on each level, then at the  end at some bonus material. I will make sure to run checks between each level and commit.
 #
 
 from datetime import date, timedelta
@@ -13,8 +13,15 @@ from data import CHECKINS, GOALS, RAW_LOG, TODAY
 # -------- Level 1 --------
 # How many different days have a check in for this resolution.
 def days_done(checkins, resolution):
-    return None
-
+    days_done_amount = 0
+    dates_checkin = []
+    for date, res in checkins:
+        if res.lower() == resolution:
+            if date not in dates_checkin:
+                dates_checkin.append(date)
+                days_done_amount += 1
+            
+    return days_done_amount
 
 # -------- Level 2 --------
 # (longest, current) streak of days in a row. A missed day breaks it.
