@@ -26,8 +26,39 @@ def days_done(checkins, resolution):
 # -------- Level 2 --------
 # (longest, current) streak of days in a row. A missed day breaks it.
 def daily_streaks(checkins, resolution, today):
-    return None
+    dates = sorted({
+        date.fromisoformat(day)
+        for day, activity in checkins
+        if activity == resolution
+    })
 
+    if not dates:
+        return (0, 0)
+
+    longest = 1
+    streak = 1
+
+    for i in range(1, len(dates)):
+        if dates[i] == dates[i - 1] + timedelta(days=1):
+            streak += 1
+        else:
+            streak = 1
+
+        longest = max(longest, streak)
+
+    current = 0
+    target = date.fromisoformat(today)
+
+    if target not in dates:
+        target -= timedelta(days=1)
+
+    date_set = set(dates)
+
+    while target in date_set:
+        current += 1
+        target -= timedelta(days=1)
+
+    return (longest, current)
 
 # -------- Level 3 --------
 # Same as Level 2, with one freeze per calendar month.
